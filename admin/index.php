@@ -1,10 +1,11 @@
 <?php
 session_start();
-require 'koneksi.php'; // sesuaikan path kalau perlu
+require 'koneksi.php'; 
+
 
 // --- CHECK LOGIN ---
-if (!isset($_SESSION['username'])) {
-    header('Location: login.php');
+if (!isset($_SESSION['role']) || $_SESSION['role'] != "admin") {
+    header('Location: login_utama.php');
     exit();
 }
 $username = $_SESSION['username'];
@@ -99,7 +100,7 @@ if (isset($_GET['success'])) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Profile - Great Group Indonesia</title>
+<title>Index - Great Group Indonesia</title>
 <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800,900" rel="stylesheet">
 <link href="css/sb-admin-2.min.css" rel="stylesheet">
@@ -270,44 +271,7 @@ if (isset($_GET['success'])) {
         </div>
     </div>
 
-    <!-- Modal: Add Admin -->
-    <div class="modal fade" id="addadmin" tabindex="-1" aria-labelledby="addAdminLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <form action="tambah_admin.php" method="POST" enctype="multipart/form-data">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="addAdminLabel">Tambah Admin</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="form-group">
-                            <label>Username</label>
-                            <input type="text" name="username" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Password</label>
-                            <input type="password" name="password" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Nama</label>
-                            <input type="text" name="nama" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Email</label>
-                            <input type="email" name="email" class="form-control" required>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <input type="submit" name="Submit" value="Tambah" class="btn btn-primary">
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
+    
     <!-- JS -->
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>

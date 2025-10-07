@@ -61,6 +61,15 @@
     <li><a href="#news">News</a></li>
     <li><a href="#career">Career</a></li>
     <li><a href="#address">Contact Us</a></li>
+    <li class="menu-has-children">
+        <a href="#">User Area</a>
+        <ul>
+            <li><a href="signup.php">Daftar</a></li>
+            <li><a href="login_utama.php">Login</a></li>
+        </ul>
+    </li>
+  </ul>
+</nav>
   </ul>
 </nav>
          
@@ -323,7 +332,10 @@ In general, logistics and shipping are intertwined in a supply chain where logis
           <div id="sendmessage">Your message has been sent. Thank you!</div>
           <div id="errormessage"></div>
           <form action="" method="post" role="form" class="contactForm">
-            <div class="text-center"><button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Join Us</button></div>
+            <div class="text-center">
+  <button type="button" class="btn btn-success" onclick="window.location.href='signup.php'">Join Us</button>
+</div>
+
           </form>
         </div>
         <!-- Modal -->
@@ -490,6 +502,16 @@ In general, logistics and shipping are intertwined in a supply chain where logis
 
   <!-- Template Main Javascript File -->
   <script src="js/main.js"></script>
+
+  <script>
+// Cek URL parameter untuk auto-open modal
+$(document).ready(function() {
+    var urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('open_modal') === 'career') {
+        $('#myModal').modal('show');
+    }
+});
+</script>
 
 </body>
 </html>
